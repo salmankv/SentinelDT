@@ -1,0 +1,114 @@
+{
+  "_about": "SentinelDT settings. Edit and save; changes apply within 5 minutes. Use true/false without quotes. Check with: C:\\SentinelDT\\sentineldt.ps1 -Status",
+  "_whitelist": "IPs or ranges (like 203.0.113.0/24) that are never banned for failed logins or geo-blocked. Add your own office or home IP before turning on geo-blocking.",
+  "Whitelist": [],
+  "LoginBan": {
+    "_help": "Ban an IP after failed logins. IncludePrivateIps=true also bans LAN addresses (10.x, 172.16-31.x, 192.168.x). Spray = one user name failing from SprayDistinctIps different IPs within SprayWindowMinutes. FTP, IIS, MySQL and WinRM sources are off by default. MySQL needs log_error_verbosity=3 and MySqlErrorLog set to the error log file.",
+    "Enabled": true,
+    "Threshold": 3,
+    "WindowMinutes": 10,
+    "BanHours": 24,
+    "PermanentAfterBans": 3,
+    "WatchWindowsLogons": true,
+    "WatchRdp": true,
+    "WatchSqlServer": true,
+    "IncludePrivateIps": false,
+    "SprayDetect": true,
+    "SprayDistinctIps": 5,
+    "SprayWindowMinutes": 60,
+    "SprayBanIps": true,
+    "WatchFtp": false,
+    "WatchIisBasicAuth": false,
+    "IisLogFolder": "C:\\inetpub\\logs\\LogFiles",
+    "WatchMySql": false,
+    "MySqlErrorLog": "",
+    "WatchWinRm": false
+  },
+  "LoginAlert": {
+    "_help": "Event 1016 when a user logs in from an IP that user did not use in the last LearnDays days. LogonTypes 10 = RDP. The first run only learns, it does not alert.",
+    "Enabled": true,
+    "LogonTypes": [10],
+    "IncludePrivateIps": false,
+    "LearnDays": 30
+  },
+  "GeoBlock": {
+    "_help": "Mode AllowList = block every country except Countries. Mode BlockList = block only Countries. Countries are 2-letter codes like SA, AE, IN. Ports empty = all ports, or list like [3389, 1433]. Source DbIpLite = free download, no account. MaxMind = needs MaxMindLicenseKey. File = your own CSV in File.",
+    "Enabled": false,
+    "Mode": "AllowList",
+    "Countries": ["SA"],
+    "Ports": [],
+    "IncludeIPv6": true,
+    "Source": "DbIpLite",
+    "MaxMindLicenseKey": "",
+    "File": "",
+    "UpdateDays": 30
+  },
+  "RansomwareGuard": {
+    "_help": "Folders empty = all shared folders. SQL Server backup folders are always watched (SqlBackupFolders plus the ones found in the registry). MassChange = MassChangeFiles files within MassChangeSeconds. SlowAttackWindows = slower attacks. FileTypeCheck = a file of a type in FileTypes that no longer looks like that type (encrypted) is bad; FileTypeBadLimit bad files within FileTypeBadHours hours trigger the guard. RansomSigns = known ransomware extensions and ransom note names. SqlServiceStopAction Alert or Block. WhitelistExempt=false means whitelisted IPs are still blocked by the guard. AlertOnly=true only logs (good for the first week).",
+    "Enabled": false,
+    "Folders": [],
+    "SqlBackupFolders": [],
+    "SqlAutoDetectFolders": true,
+    "Canary": true,
+    "CanaryNames": ["000-SentinelDT-do-not-touch.docx", "zzz-SentinelDT-do-not-touch.xlsx"],
+    "SqlCanaryNames": ["000-SentinelDT-do-not-touch.bak", "zzz-SentinelDT-do-not-touch.trn"],
+    "MassChange": true,
+    "MassChangeFiles": 100,
+    "MassChangeSeconds": 10,
+    "SlowAttackWindows": [
+      {
+        "Files": 300,
+        "Minutes": 5
+      },
+      {
+        "Files": 1000,
+        "Minutes": 60
+      }
+    ],
+    "FileTypeCheck": true,
+    "FileTypes": [".bak", ".trn", ".mdf", ".ndf", ".ldf", ".docx", ".xlsx", ".pptx", ".doc", ".xls", ".ppt", ".pdf", ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tif", ".tiff", ".zip", ".7z", ".rar"],
+    "FileTypeBadLimit": 2,
+    "FileTypeBadHours": 24,
+    "RansomSigns": true,
+    "RansomExtensions": [".locked", ".lockbit", ".encrypted", ".crypted", ".cry", ".crypto", ".cryptolocker", ".wncry", ".wcry", ".wnry", ".locky", ".zepto", ".odin", ".cerber", ".cerber3", ".phobos", ".eking", ".eight", ".devos", ".dharma", ".arena", ".makop", ".mallox", ".djvu", ".ryk", ".ryuk", ".conti", ".hive", ".blackcat", ".alphv", ".royal", ".akira", ".medusa", ".basta", ".babuk", ".lockfile", ".clop", ".cl0p", ".avaddon", ".revil", ".sodinokibi", ".maze", ".egregor", ".ragnar", ".nefilim", ".netwalker", ".globeimposter", ".rhysida", ".8base", ".bianlian", ".trigona", ".cactus"],
+    "RansomNoteNames": ["*HOW_TO_DECRYPT*", "*HOW-TO-DECRYPT*", "*HOW_TO_RECOVER*", "*HOW-TO-RECOVER*", "*DECRYPT_INSTRUCTION*", "*DECRYPT-INSTRUCTION*", "*RESTORE_FILES*", "*RESTORE-MY-FILES*", "*RECOVER-FILES*", "*RECOVERY_INSTRUCTIONS*", "*_readme_*.txt", "README_FOR_DECRYPT*", "*-DECRYPT.txt", "*-DECRYPT.html", "*.README.txt", "*FILES_ENCRYPTED*", "*YOUR_FILES*", "info.hta", "*_HELP_INSTRUCTION*", "*READ_ME_TO_DECRYPT*", "RyukReadMe*", "restore-my-files.txt", "readme-warning.txt"],
+    "SqlServiceWatch": true,
+    "SqlServiceStopAction": "Alert",
+    "IgnoreExtensions": [".tmp", ".log", ".lock", ".ldb", ".laccdb", ".~tmp"],
+    "AlertOnly": false,
+    "BanIp": true,
+    "DisableAccount": true,
+    "CloseSmbSession": true,
+    "IncludePrivateIps": true,
+    "WhitelistExempt": false,
+    "NeverDisableAccounts": ["Administrator"]
+  },
+  "CommandWatch": {
+    "_help": "Watches started programs (event 4688) for commands that delete shadow copies or backups. Action Block = block the IP and log off the user; Alert = event 1017 only. Programs run as SYSTEM are only alerted. Set Action to Alert if your admins delete shadow copies by hand.",
+    "Enabled": true,
+    "Action": "Block",
+    "LogoffSession": true,
+    "DisableAccount": false
+  },
+  "TrackWatch": {
+    "_help": "Event 1018 when an event log is cleared, someone is added to an admin group or a new account is made, or Defender protection is turned off.",
+    "Enabled": true,
+    "LogCleared": true,
+    "NewAdmins": true,
+    "DefenderOff": true
+  },
+  "Defender": {
+    "_help": "Check = report Defender problems (event 1008). ControlledFolderAccess and RansomwareAsrRules: Off (SentinelDT does not touch it), AuditMode (log only) or Enabled (block). Tamper protection cannot be turned on by a script.",
+    "Check": true,
+    "TurnOnRealTime": true,
+    "ControlledFolderAccess": "Off",
+    "ControlledFolders": [],
+    "RansomwareAsrRules": "Off"
+  },
+  "SelfProtect": {
+    "_help": "Keeps a hidden copy in C:\\ProgramData\\SentinelDT and puts back the script, config.json and tasks if they are deleted or changed (event 1011). Heartbeat = event 1012 every HeartbeatMinutes.",
+    "Enabled": true,
+    "Heartbeat": true,
+    "HeartbeatMinutes": 5
+  }
+}

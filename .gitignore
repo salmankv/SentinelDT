@@ -1,0 +1,17 @@
+# local test files
+*.log
+*.tmp
+geo/
+state.json
+known-logins.json
+*-status.json
+heartbeat.json
+config.json
+config.lastgood.json
+
+# editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
